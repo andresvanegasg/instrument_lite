@@ -1,0 +1,15 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v4.5.2
+_src_path: https://github.com/jupyterlab/extension-template
+author_email: oswaldo.vanegasg@ug.edu.ec
+author_name: Oswaldo
+has_ai_rules: false
+has_binder: false
+has_settings: false
+kind: frontend
+labextension_name: instrument_lite
+project_short_description: Panel de instrumentos virtuales
+python_name: instrument_lite
+repository: https://github.com/andresvanegasg/instrument_lite
+test: false
+

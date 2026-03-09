@@ -1,0 +1,241 @@
+/* ============================================
+   INSTRUMENT LITE — Estilos
+   ============================================ */
+
+/* === LAUNCHER (sidebar derecha) === */
+
+.il-launcher {
+  background: #f8f9fa;
+  overflow-y: auto;
+}
+
+.il-launcher__header {
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.il-launcher__title {
+  margin: 0 0 4px 0;
+  font-size: 16px;
+  color: #1b4f72;
+}
+
+.il-launcher__subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: #7f8c8d;
+}
+
+.il-launcher__list {
+  padding: 8px;
+}
+
+.il-launcher__card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.il-launcher__card:hover {
+  border-color: #2e86c1;
+  background: #ebf5fb;
+  transform: translateX(-2px);
+}
+
+.il-launcher__card-icon {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  color: #1b4f72;
+}
+
+.il-launcher__card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.il-launcher__card-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.il-launcher__card-desc {
+  font-size: 11px;
+  color: #95a5a6;
+}
+
+/* === WIDGETS (área principal) === */
+
+.il-instrument-widget {
+  overflow-y: auto;
+  background: #fff;
+}
+
+.il-widget {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.il-widget__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f8f9fa;
+}
+
+.il-widget__title {
+  margin: 0;
+  font-size: 15px;
+  color: #1b4f72;
+}
+
+.il-widget__status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #95a5a6;
+}
+
+.il-widget__body {
+  flex: 1;
+  padding: 16px;
+}
+
+.il-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.il-dot--connected {
+  background: #27ae60;
+  box-shadow: 0 0 4px #27ae60;
+}
+
+.il-dot--disconnected {
+  background: #e74c3c;
+}
+
+/* === MULTÍMETRO === */
+
+.il-multimeter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+
+.il-multimeter__display {
+  background: #1a1a2e;
+  border-radius: 12px;
+  padding: 24px 40px;
+  text-align: center;
+  border: 2px solid #2d2d44;
+  min-width: 280px;
+}
+
+.il-multimeter__value {
+  display: block;
+  font-size: 48px;
+  font-weight: 700;
+  font-family: 'Courier New', monospace;
+  color: #00ff88;
+  text-shadow: 0 0 8px rgba(0, 255, 136, 0.4);
+}
+
+.il-multimeter__unit {
+  display: block;
+  font-size: 18px;
+  color: #888;
+  margin-top: 4px;
+}
+
+.il-multimeter__modes {
+  display: flex;
+  gap: 8px;
+}
+
+.il-multimeter__mode {
+  padding: 8px 16px;
+  border: 1px solid #bdc3c7;
+  border-radius: 6px;
+  background: #ecf0f1;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: #7f8c8d;
+  transition: all 0.15s;
+}
+
+.il-multimeter__mode:hover {
+  border-color: #2e86c1;
+}
+
+.il-multimeter__mode--active {
+  background: #2e86c1;
+  border-color: #2e86c1;
+  color: #fff;
+}
+
+.il-multimeter__info {
+  font-size: 12px;
+  color: #95a5a6;
+}
+
+/* === OSCILOSCOPIO === */
+
+.il-oscilloscope {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.il-oscilloscope__canvas {
+  width: 100%;
+  border-radius: 8px;
+  border: 2px solid #2d2d44;
+}
+
+.il-oscilloscope__controls {
+  display: flex;
+  gap: 16px;
+}
+
+.il-oscilloscope__control {
+  flex: 1;
+}
+
+.il-oscilloscope__control label {
+  display: block;
+  font-size: 12px;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+}
+
+.il-oscilloscope__control input[type='range'] {
+  width: 100%;
+}
+
+.il-oscilloscope__info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #95a5a6;
+  padding: 4px 0;
+  border-top: 1px solid #e0e0e0;
+}
