@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+venv/
+
+# Node
+node_modules/
+lib/
+instrument_lite/labextension/
+
+# JupyterLite
+dist/
+.jupyterlite.doit.db
+
+# IDE
+.vscode/
+*.swp
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+*.tsbuildinfo
