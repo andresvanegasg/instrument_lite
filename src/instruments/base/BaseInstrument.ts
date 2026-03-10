@@ -1,5 +1,6 @@
 import { Widget } from '@lumino/widgets';
 import { LabIcon } from '@jupyterlab/ui-components';
+import { Message } from '@lumino/messaging';
 
 /**
  * Clase base para todos los instrumentos.
@@ -14,7 +15,6 @@ export abstract class BaseInstrument extends Widget {
     this.title.closable = true;
     this.addClass('il-instrument-widget');
 
-    // Estructura HTML base
     this.node.innerHTML = `
       <div class="il-widget">
         <div class="il-widget__header">
@@ -31,9 +31,15 @@ export abstract class BaseInstrument extends Widget {
   }
 
   /**
-   * Se llama cuando el widget se adjunta al DOM.
-   * Aquí cada instrumento renderiza su contenido.
+   * Cuando el usuario cierra la pestaña (clic en X),
+   * Lumino envía un mensaje 'close-request'.
+   * Forzamos dispose() para limpiar el registro.
    */
+  protected onCloseRequest(msg: Message): void {
+    this.cleanup();
+    this.dispose();
+  }
+
   onAfterAttach(): void {
     const body = this.node.querySelector(`#${this.id}-body`);
     if (body) {
@@ -41,19 +47,9 @@ export abstract class BaseInstrument extends Widget {
     }
   }
 
-  /**
-   * Cada instrumento implementa su propia UI aquí.
-   */
   protected abstract renderContent(container: HTMLElement): void;
 
-  /**
-   * Limpieza al cerrar el widget.
-   */
-  onBeforeDetach(): void {
-    this.cleanup();
-  }
-
   protected cleanup(): void {
-    // Sobrescribir en subclases si hay timers/websockets que limpiar
+    // Sobrescribir en subclases si hay timers/websockets
   }
 }
