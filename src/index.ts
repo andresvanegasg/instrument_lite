@@ -9,14 +9,49 @@ import { INSTRUMENTS, PLUGIN_ID, LAUNCHER_COMMAND } from './constants';
 import { LauncherPanel } from './launcher/LauncherPanel';
 import { MultimeterWidget } from './instruments/multimeter/MultimeterWidget';
 import { OscilloscopeWidget } from './instruments/oscilloscope/OscilloscopeWidget';
+import { BaseInstrument } from './instruments/base/BaseInstrument';
+
+/**
+ * Registro de instancias activas.
+ */
+const activeWidgets = new Map<string, BaseInstrument>();
+
+/**
+ * Abre un instrumento o lo reactiva si ya existe.
+ */
+function openOrActivate(
+  app: JupyterFrontEnd,
+  id: string,
+  factory: () => BaseInstrument
+): void {
+  const existing = activeWidgets.get(id);
+
+  // Si existe y está vivo, reactivar
+  if (existing && !existing.isDisposed) {
+    app.shell.activateById(existing.id);
+    return;
+  }
+
+  // Limpiar referencia vieja si quedó
+  activeWidgets.delete(id);
+
+  // Crear nueva instancia
+  const widget = factory();
+
+  // Limpiar registro cuando se cierre
+  widget.disposed.connect(() => {
+    activeWidgets.delete(id);
+    console.log(`🗑️ ${id} cerrado y limpiado del registro`);
+  });
+
+  activeWidgets.set(id, widget);
+  app.shell.add(widget, 'main');
+  app.shell.activateById(widget.id);
+  console.log(`🎛️ ${id} abierto`);
+}
 
 /**
  * Plugin principal de Instrument Lite.
- *
- * Registra:
- * 1. El panel launcher en la sidebar derecha
- * 2. Un comando por cada instrumento
- * 3. Todos los comandos en el Command Palette
  */
 const plugin: JupyterFrontEndPlugin<void> = {
   id: PLUGIN_ID,
@@ -32,9 +67,7 @@ const plugin: JupyterFrontEndPlugin<void> = {
       label: INSTRUMENTS[0].name,
       icon: INSTRUMENTS[0].icon,
       execute: () => {
-        const widget = new MultimeterWidget();
-        app.shell.add(widget, 'main');
-        app.shell.activateById(widget.id);
+        openOrActivate(app, 'multimeter', () => new MultimeterWidget());
       },
     });
 
@@ -42,22 +75,19 @@ const plugin: JupyterFrontEndPlugin<void> = {
       label: INSTRUMENTS[1].name,
       icon: INSTRUMENTS[1].icon,
       execute: () => {
-        const widget = new OscilloscopeWidget();
-        app.shell.add(widget, 'main');
-        app.shell.activateById(widget.id);
+        openOrActivate(app, 'oscilloscope', () => new OscilloscopeWidget());
       },
     });
 
-    // === 2. Registrar cada instrumento en el Command Palette ===
+    // === 2. Command Palette ===
     INSTRUMENTS.forEach(info => {
       palette.addItem({ command: info.command, category: 'Instrument Lite' });
     });
 
-    // === 3. Crear y registrar el launcher en sidebar derecha ===
+    // === 3. Launcher en sidebar derecha ===
     const launcher = new LauncherPanel(app);
     app.shell.add(launcher, 'right', { rank: 1000 });
 
-    // Comando para toggle del launcher
     app.commands.addCommand(LAUNCHER_COMMAND, {
       label: 'Mostrar Instrumentos',
       icon: launcherIcon,
